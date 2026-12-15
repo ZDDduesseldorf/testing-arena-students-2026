@@ -53,6 +53,15 @@ def test_average_temperature_regular_values():
 
     assert average_temperature(measurements, "Köln") == 15.0
 
+def test3():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Dormagen", 720, 20.0),
+    ]
+    ms = measurements.copy()
+    filter_by_temperature(measurements,1,11) 
+    assert ms == measurements
+
 def jules_teest():
     measurements = [
             ("Köln", 600, 10.0),
@@ -74,3 +83,12 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test2():
+    measurements = [
+        ("Köln", 600, 20.0),
+        ("Düsseldorf", 720, 19.0),
+        ("Bonn", 900, 20.0),
+    ]
+
+    assert hottest_measurement(measurements) == ("Köln", 600, 20.0)
