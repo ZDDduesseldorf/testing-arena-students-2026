@@ -35,6 +35,10 @@ def test_jules_test():
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
+
+def test5():
+    assert parse_measurement("Köln ; 14:21 ; 21.7 ") == ("Köln", 861, 21.7)
+    assert parse_measurement("Köln;14:21;21") == ("Köln", 861, 21.0)
      
     
 
