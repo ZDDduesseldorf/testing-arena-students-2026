@@ -101,3 +101,6 @@ def hottest_measurement(measurements):
                 hottest = measurement
 
     return hottest
+
+
+print(parse_time("22:22"))
