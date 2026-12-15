@@ -15,6 +15,14 @@ from weather import (
 
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
+
+def test4():
+    with pytest.raises(ValueError):
+        parse_time("14,21")
+        parse_time("jkbkj")
+        parse_time("143:21")
+        parse_time("14:221")
+
     
 def test_jules_test():
     with pytest.raises(ValueError):
