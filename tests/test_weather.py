@@ -3,7 +3,7 @@
 These tests deliberately cover only ordinary examples. They show how pytest works,
 but they are not a sufficient test suite for the specification in SPECIFICATION.md.
 """
-
+import pytest
 from weather import (
     average_temperature,
     filter_by_temperature,
@@ -16,10 +16,31 @@ from weather import (
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
 
+def test4():
+    with pytest.raises(ValueError):
+        parse_time("14,21")
+        parse_time("jkbkj")
+        parse_time("143:21")
+        parse_time("14:221")
+
+    
+def test_jules_test():
+    with pytest.raises(ValueError):
+            parse_measurement("Köln; 14:21 ; 21.7; hffh")
+            parse_measurement("Köln; 14:21 ; 21.7") 
+            parse_measurement("Köln; 14:21 ; 21") 
+            parse_measurement("")
+            
+
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
 
+def test5():
+    assert parse_measurement("Köln ; 14:21 ; 21.7 ") == ("Köln", 861, 21.7)
+    assert parse_measurement("Köln;14:21;21") == ("Köln", 861, 21.0)
+     
+    
 
 def test_filter_by_temperature_regular_values():
     measurements = [
@@ -32,6 +53,9 @@ def test_filter_by_temperature_regular_values():
         ("Düsseldorf", 720, 18.5)
     ]
 
+         
+        
+
 
 def test_average_temperature_regular_values():
     measurements = [
@@ -40,6 +64,27 @@ def test_average_temperature_regular_values():
     ]
 
     assert average_temperature(measurements, "Köln") == 15.0
+
+def test3():
+    measurements = [
+        ("Köln", 600, 10.0),
+        ("Dormagen", 720, 20.0),
+    ]
+    ms = measurements.copy()
+    filter_by_temperature(measurements,1,11) 
+    assert ms == measurements
+
+def jules_teest():
+    measurements = [
+            ("Köln", 600, 10.0),
+            ("Köln", 720, 20.0),
+        ]
+    with pytest.raises(ValueError):
+        filter_by_temperature(measurements, 20.0, 15.0) 
+
+def test():
+    with pytest.raises(ValueError):
+        average_temperature([], "Köln") 
 
 
 def test_hottest_measurement_with_unique_maximum():
@@ -50,3 +95,12 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test2():
+    measurements = [
+        ("Köln", 600, 20.0),
+        ("Düsseldorf", 720, 19.0),
+        ("Bonn", 900, 20.0),
+    ]
+
+    assert hottest_measurement(measurements) == ("Köln", 600, 20.0)
